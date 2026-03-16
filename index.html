@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talon IT Solutions | Bridging Small Businesses to the Digital World</title>
+    <meta name="description" content="Professional website development, E-commerce, and Custom Software Solutions by Talon IT. Your 24/7 digital salesperson.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-deep: #05070a;
+            --bg-card: rgba(15, 22, 36, 0.7);
+            --accent-blue: #00d2ff;
+            --electric-blue: #3a7bd5;
+            --text-main: #e0e6ed;
+            --text-dim: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 7, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, rgba(58, 123, 213, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.4s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid var(--glass-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 100px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-visual {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .floating-icon {
+            font-size: 4rem;
+            color: var(--accent-blue);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- Service Cards --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            margin: 1.5rem 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            margin: 1rem 0;
+        }
+
+        .card-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .card-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-features i {
+            color: #10b981;
+        }
+
+        .pro-con {
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .pro { color: #10b981; margin-bottom: 0.3rem; }
+        .con { color: #f43f5e; }
+
+        /* --- Hosting Section --- */
+        .hosting-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .host-card {
+            flex: 1;
+            min-width: 320px;
+            max-width: 450px;
+        }
+
+        .host-card.recommended {
+            border: 2px solid var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        .badge {
+            background: var(--accent-blue);
+            color: var(--bg-deep);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        /* --- Contact Section --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            background: var(--bg-card);
+            padding: 4rem;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .contact-info div {
+            margin-bottom: 2rem;
+        }
+
+        .contact-info i {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .host-card.recommended {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">TALON IT SOLUTIONS</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#hosting">Hosting</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Building Digital <span style="color: var(--accent-blue);">Storefronts</span></h1>
+            <p>Bridging the gap between small businesses and the digital world. We build websites designed to turn browsers into loyal customers.</p>
+            <div class="cta-group">
+                <a href="#services" class="btn btn-primary">View Services</a>
+                <a href="#contact" class="btn btn-secondary">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="reveal">
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="section-title" style="text-align: left;">
+                    <span>The Founder's Vision</span>
+                    <h2>More Than Just Code</h2>
+                </div>
+                <p>As a Software Engineer and founder of <strong>Talon IT Solutions</strong>, we specialize in helping small businesses scale through professional digital presence.</p>
+                <br>
+                <p>A professionally developed website serves as your <strong>24/7 salesperson</strong>, providing accessibility and building brand credibility at any time of day or night.</p>
+            </div>
+            <div class="about-visual">
+                <i class="fa-solid fa-rocket floating-icon"></i>
+                <h3>Scale Your Business</h3>
+                <p style="font-size: 0.9rem; margin-top: 1rem;">From local discovery to global reach.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="reveal">
+        <div class="section-title">
+            <span>Why You Need a Website</span>
+            <h2>Get Discovered Online</h2>
+        </div>
+        <div class="grid-3">
+            <div class="card" style="text-align: center;">
+                <i class="fa-solid fa-magnifying-glass-chart" style="font-size: 2.5rem; color: var(--accent-blue);"></i>
+                <h3>Search Visibility</h3>
+                <p>Optimize your site so local customers find you on Google when searching for your services.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <i class="fa-solid fa-shield-halved" style="font-size: 2.5rem; color: var(--accent-blue);"></i>
+                <h3>Brand Credibility</h3>
+                <p>Establish trust with a professional digital home. Custom-built sites create instant authority.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <i class="fa-solid fa-clock" style="font-size: 2.5rem; color: var(--accent-blue);"></i>
+                <h3>24/7 Accessibility</h3>
+                <p>Provide contact details, services, and location to customers at any time of day or night.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="reveal">
+        <div class="section-title">
+            <span>Service Packages</span>
+            <h2>Solutions for Every Stage</h2>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Static Portfolio</h3>
+                <div class="price-tag">R800</div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-check"></i> Single-page scrolling site</li>
+                    <li><i class="fa-solid fa-check"></i> Hero section & Services</li>
+                    <li><i class="fa-solid fa-check"></i> Contact form</li>
+                    <li><i class="fa-solid fa-check"></i> Project gallery</li>
+                </ul>
+                <div class="pro-con">
+                    <p class="pro"><strong>Pros:</strong> Launch in 2-5 days, cost-effective.</p>
+                    <p class="con"><strong>Cons:</strong> Limited SEO, hard to expand.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="badge">Most Popular</div>
+                <h3>E-Commerce Store</h3>
+                <div class="price-tag">R1,200</div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-check"></i> 10-50 Products</li>
+                    <li><i class="fa-solid fa-check"></i> PayFast / Yoco Integration</li>
+                    <li><i class="fa-solid fa-check"></i> Order & Logistics Tools</li>
+                    <li><i class="fa-solid fa-check"></i> Marketing & Conversion</li>
+                </ul>
+                <div class="pro-con">
+                    <p class="pro"><strong>Pros:</strong> Generates revenue 24/7.</p>
+                    <p class="con"><strong>Cons:</strong> High maintenance & security needs.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Custom Website</h3>
+                <div class="price-tag">R1,500</div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-check"></i> Client portals & Bookings</li>
+                    <li><i class="fa-solid fa-check"></i> Advanced SEO Control</li>
+                    <li><i class="fa-solid fa-check"></i> Tailored UX & Design</li>
+                    <li><i class="fa-solid fa-check"></i> Proprietary Security</li>
+                </ul>
+                <div class="pro-con">
+                    <p class="pro"><strong>Pros:</strong> Automate business processes.</p>
+                    <p class="con"><strong>Cons:</strong> Requires ongoing DevOps support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="domain" class="reveal">
+        <div class="card" style="background: var(--gradient-primary); color: white;">
+            <div style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h2>The Domain Name</h2>
+                    <p style="font-size: 1.2rem; margin: 1rem 0;">Get your <strong>.co.za</strong> domain FREE for the first month as part of our hosting packages.</p>
+                    <p>This ensures your brand has a professional identity (e.g., www.yourbusiness.co.za).</p>
+                </div>
+                <div style="font-size: 5rem; opacity: 0.3;">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hosting" class="reveal">
+        <div class="section-title">
+            <span>Web Hosting</span>
+            <h2>Reliable Hosting Packages</h2>
+        </div>
+        <div class="hosting-container">
+            <div class="card host-card">
+                <h3>Ubuntu Package</h3>
+                <p>The "Passive" Rate (Basic)</p>
+                <div class="price-tag">R350<span style="font-size: 1rem; color: var(--text-dim);">/mo</span></div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-check"></i> Small brochure sites</li>
+                    <li><i class="fa-solid fa-check"></i> Minor site changes</li>
+                    <li><i class="fa-solid fa-check"></i> Basic Security</li>
+                    <li><i class="fa-solid fa-check"></i> High-Performance Storage</li>
+                    <li><i class="fa-solid fa-check"></i> Professional Email Suite</li>
+                </ul>
+            </div>
+
+            <div class="card host-card recommended">
+                <div class="badge">Recommended</div>
+                <h3>Yonke Package</h3>
+                <p>The "Maintenance" Rate</p>
+                <div class="price-tag">R500<span style="font-size: 1rem; color: var(--text-dim);">/mo</span></div>
+                <ul class="card-features">
+                    <li><i class="fa-solid fa-check"></i> Large sites (Max 50 changes)</li>
+                    <li><i class="fa-solid fa-check"></i> Advanced Security Suite</li>
+                    <li><i class="fa-solid fa-check"></i> Web Application Firewall</li>
+                    <li><i class="fa-solid fa-check"></i> Core Software & Plugin Updates</li>
+                    <li><i class="fa-solid fa-check"></i> Priority Local Support</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h2>Let's Talk Shop</h2>
+                <p style="color: var(--text-dim); margin-bottom: 2rem;">Ready to bridge the gap? Get in touch today.</p>
+                
+                <div>
+                    <i class="fa-solid fa-envelope"></i>
+                    <p>talonitsolutions@gmail.com</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-phone"></i>
+                    <p>078 596 9516</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-link"></i>
+                    <p>https://talon-it-solutions.vercel.app/</p>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! Talon IT will get back to you soon.');">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Tell us about your project" required></textarea>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo">TALON IT SOLUTIONS</div>
+        <p style="color: var(--text-dim); margin-top: 1rem;">Bridging small businesses with the digital world.</p>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/ntsakomaluleke" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-dim);">&copy; 2024 Talon IT Solutions. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Dynamic Header Transparency
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(5, 7, 10, 0.95)';
+                header.style.padding = '0.5rem 0';
+            } else {
+                header.style.background = 'rgba(5, 7, 10, 0.8)';
+                header.style.padding = '1.2rem 0';
+            }
+        });
+    </script>
+</body>
+</html>
